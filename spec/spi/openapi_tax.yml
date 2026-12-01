@@ -101,6 +101,8 @@ paths:
                 $ref: '#/components/examples/TaxEstimationRequestWithCustomerExemption'
               TaxEstimationRequestWithLocationEvidence:
                 $ref: '#/components/examples/TaxEstimationRequestWithLocationEvidence'
+              TaxEstimationRequestWithBillingAddress:
+                $ref: '#/components/examples/TaxEstimationRequestWithBillingAddress'
       responses:
         '200':
           description: "Tax estimated successfully for given line items."
@@ -1121,7 +1123,17 @@ components:
           description: "Determines whether a tax nexus exists between the Seller and the tax authority at the address provided."
     Customer:
       type: object
-      description: "The details of the Customer."
+      description: |-
+        The details of the Customer.
+
+        **Addresses**
+        - `address` is the customer's taxable address (usually the shipping address). It is mandatory.
+        - `billingAddress` is the customer's billing address. It is optional and is sent in addition to `address`.
+          - If the customer's shipping and billing addresses are the same, `address` and `billingAddress` contain the same values.
+          - If they differ, `address` holds the shipping (taxable) address and `billingAddress` holds the billing address.
+          - It is omitted when the customer has no billing address.
+
+        Use `billingAddress` when the tax provider needs both a bill-to and a ship-to address to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
       required:
         - customerCode
         - address
@@ -1140,6 +1152,8 @@ components:
           description: "The company name of the customer"
           maxLength: 50
         address:
+          $ref: '#/components/schemas/Address'
+        billingAddress:
           $ref: '#/components/schemas/Address'
         taxRegistrationNumber:
           $ref: '#/components/schemas/TaxRegistrationNumber'
@@ -1808,6 +1822,43 @@ components:
             taxIdentifiers:
               - id: taxCode
                 value: PT12312
+    TaxEstimationRequestWithBillingAddress:
+      description: A sample tax estimation request where the customer's billing address differs from the shipping (taxable) address. `address` carries the shipping address and `billingAddress` carries the billing address. If both were the same, both fields would contain the same values.
+      value:
+        seller:
+          address:
+            line1: 412 63rd South Avenue
+            city: Baltimore
+            state: MD
+            country: US
+            postalCode: '21230'
+        customer:
+          name: John Doe
+          customerCode: customer_test
+          address:
+            line1: 1 Market Street
+            city: San Francisco
+            state: CA
+            country: US
+            postalCode: '94105'
+          billingAddress:
+            line1: 59, Starlight Avenue
+            city: Newark
+            state: NJ
+            country: US
+            postalCode: '07102'
+        estimateDateTime: '2027-01-15T10:42:08.131-08:00'
+        currency: USD
+        lineItems:
+          - number: 1
+            itemCode: cbSaaSPlan
+            description: Monthly SaaS subscription.
+            quantity: 1
+            amount: 100
+            isTaxInclusive: false
+            taxIdentifiers:
+              - id: taxCode
+                value: TC_SAAS
     TaxEstimationResponseWithCustomerExemption:
       description: A sample response to the tax estimation request for a tax-exempt customer using an exemption code.
       value:

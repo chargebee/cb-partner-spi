@@ -253,6 +253,8 @@ paths:
                 $ref: '#/components/examples/TaxEstimationRequestWithCustomerExemption'
               TaxEstimationRequestWithLocationEvidence:
                 $ref: '#/components/examples/TaxEstimationRequestWithLocationEvidence'
+              TaxEstimationRequestWithBillingAddress:
+                $ref: '#/components/examples/TaxEstimationRequestWithBillingAddress'
             schema:
               $ref: '#/components/schemas/TaxEstimationRequest'
       responses:
@@ -1590,6 +1592,46 @@ components:
           taxIdentifiers:
           - id: taxCode
             value: PT12312
+    TaxEstimationRequestWithBillingAddress:
+      description: "A sample tax estimation request where the customer's billing address\
+        \ differs from the shipping (taxable) address. `address` carries the shipping\
+        \ address and `billingAddress` carries the billing address. If both were the\
+        \ same, both fields would contain the same values."
+      value:
+        seller:
+          address:
+            line1: 412 63rd South Avenue
+            city: Baltimore
+            state: MD
+            country: US
+            postalCode: "21230"
+        customer:
+          name: John Doe
+          customerCode: customer_test
+          address:
+            line1: 1 Market Street
+            city: San Francisco
+            state: CA
+            country: US
+            postalCode: "94105"
+          billingAddress:
+            line1: "59, Starlight Avenue"
+            city: Newark
+            state: NJ
+            country: US
+            postalCode: "07102"
+        estimateDateTime: 2027-01-15T10:42:08.131-08:00
+        currency: USD
+        lineItems:
+        - number: 1
+          itemCode: cbSaaSPlan
+          description: Monthly SaaS subscription.
+          quantity: 1
+          amount: 100
+          isTaxInclusive: false
+          taxIdentifiers:
+          - id: taxCode
+            value: TC_SAAS
     TaxEstimationResponseWithCustomerExemption:
       description: A sample response to the tax estimation request for a tax-exempt
         customer using an exemption code.
@@ -2736,6 +2778,14 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
+          billingAddress:
+            country: country
+            city: city
+            postalCode: postalCode
+            state: state
+            line3: line3
+            line2: line2
+            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -3271,6 +3321,14 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
+          billingAddress:
+            country: country
+            city: city
+            postalCode: postalCode
+            state: state
+            line3: line3
+            line2: line2
+            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -4012,6 +4070,14 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
+          billingAddress:
+            country: country
+            city: city
+            postalCode: postalCode
+            state: state
+            line3: line3
+            line2: line2
+            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -4522,6 +4588,14 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
+          billingAddress:
+            country: country
+            city: city
+            postalCode: postalCode
+            state: state
+            line3: line3
+            line2: line2
+            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -5044,6 +5118,14 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
+          billingAddress:
+            country: country
+            city: city
+            postalCode: postalCode
+            state: state
+            line3: line3
+            line2: line2
+            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -5571,6 +5653,14 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
+          billingAddress:
+            country: country
+            city: city
+            postalCode: postalCode
+            state: state
+            line3: line3
+            line2: line2
+            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -5726,7 +5816,17 @@ components:
       type: object
     Customer:
       additionalProperties: false
-      description: The details of the Customer.
+      description: |-
+        The details of the Customer.
+
+        **Addresses**
+        - `address` is the customer's taxable address (usually the shipping address). It is mandatory.
+        - `billingAddress` is the customer's billing address. It is optional and is sent in addition to `address`.
+          - If the customer's shipping and billing addresses are the same, `address` and `billingAddress` contain the same values.
+          - If they differ, `address` holds the shipping (taxable) address and `billingAddress` holds the billing address.
+          - It is omitted when the customer has no billing address.
+
+        Use `billingAddress` when the tax provider needs both a bill-to and a ship-to address to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
       example:
         address:
           country: country
@@ -5740,6 +5840,14 @@ components:
         customerCode: customerCode
         company: company
         taxRegistrationNumber: taxRegistrationNumber
+        billingAddress:
+          country: country
+          city: city
+          postalCode: postalCode
+          state: state
+          line3: line3
+          line2: line2
+          line1: line1
         hasNexus: true
         locationEvidence:
           paymentCountryCode: paymentCountryCode
@@ -5770,6 +5878,8 @@ components:
           maxLength: 50
           type: string
         address:
+          $ref: '#/components/schemas/Address'
+        billingAddress:
           $ref: '#/components/schemas/Address'
         taxRegistrationNumber:
           description: "The tax registration number of a business in a country. For\
