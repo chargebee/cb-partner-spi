@@ -105,9 +105,8 @@ paths:
         "500":
           content:
             application/json:
-              examples:
-                Error500:
-                  $ref: '#/components/examples/Error500Response'
+              example:
+                message: Unexpected error during processing the request.
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -179,9 +178,8 @@ paths:
         "500":
           content:
             application/json:
-              examples:
-                Error500:
-                  $ref: '#/components/examples/Error500Response'
+              example:
+                message: Unexpected error during processing the request.
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -224,8 +222,10 @@ paths:
             examples:
               TrnValidateRequest:
                 $ref: '#/components/examples/TrnValidateRequest'
+                value: null
               TrnValidateRequestAdditional:
                 $ref: '#/components/examples/TrnValidateRequestAdditional'
+                value: null
             schema:
               $ref: '#/components/schemas/TrnValidateRequest'
       responses:
@@ -235,8 +235,10 @@ paths:
               examples:
                 TrnValidateResponse:
                   $ref: '#/components/examples/TrnValidateResponse'
+                  value: null
                 TrnValidateResponseAdditional:
                   $ref: '#/components/examples/TrnValidateResponseAdditional'
+                  value: null
               schema:
                 $ref: '#/components/schemas/TrnValidateResponse'
           description: Request to validate the tax registration number submitted successfully.
@@ -255,9 +257,8 @@ paths:
         "500":
           content:
             application/json:
-              examples:
-                Error500:
-                  $ref: '#/components/examples/Error500Response'
+              example:
+                message: Unexpected error during processing the request.
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -311,6 +312,7 @@ paths:
               examples:
                 TrnValidateResponse:
                   $ref: '#/components/examples/TrnValidateResponse'
+                  value: null
               schema:
                 $ref: '#/components/schemas/TrnValidateResponse'
           description: Response of tax registration number validation.
@@ -325,9 +327,8 @@ paths:
         "500":
           content:
             application/json:
-              examples:
-                Error500:
-                  $ref: '#/components/examples/Error500Response'
+              example:
+                message: Unexpected error during processing the request.
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -369,8 +370,10 @@ paths:
             examples:
               TrnValidateBatchRequest:
                 $ref: '#/components/examples/TrnValidateBatchRequest'
+                value: null
               TrnValidateBatchRequestAdditional:
                 $ref: '#/components/examples/TrnValidateBatchRequestAdditional'
+                value: null
             schema:
               $ref: '#/components/schemas/TrnValidateBatchRequest'
       responses:
@@ -380,6 +383,7 @@ paths:
               examples:
                 TrnValidateBatchResponse:
                   $ref: '#/components/examples/TrnValidateBatchResponse'
+                  value: null
               schema:
                 $ref: '#/components/schemas/TrnValidateBatchResponse'
           description: Request to validate the batch of tax registration numbers being
@@ -399,9 +403,8 @@ paths:
         "500":
           content:
             application/json:
-              examples:
-                Error500:
-                  $ref: '#/components/examples/Error500Response'
+              example:
+                message: Unexpected error during processing the request.
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -453,6 +456,7 @@ paths:
               examples:
                 BatchTrnValidateDeleteResponse:
                   $ref: '#/components/examples/TrnValidateBatchDeleteResponse'
+                  value: null
               schema:
                 $ref: '#/components/schemas/TrnValidateBatchDeleteResponse'
           description: Successfully deleted the request of batch of tax registration
@@ -468,9 +472,8 @@ paths:
         "500":
           content:
             application/json:
-              examples:
-                Error500:
-                  $ref: '#/components/examples/Error500Response'
+              example:
+                message: Unexpected error during processing the request.
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -534,6 +537,7 @@ paths:
               examples:
                 TrnValidateResponse:
                   $ref: '#/components/examples/TrnValidateBatchResponse'
+                  value: null
               schema:
                 $ref: '#/components/schemas/TrnValidateBatchResponse'
           description: Response of the batch of tax registration numbers validation.
@@ -548,9 +552,8 @@ paths:
         "500":
           content:
             application/json:
-              examples:
-                Error500:
-                  $ref: '#/components/examples/Error500Response'
+              example:
+                message: Unexpected error during processing the request.
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -683,11 +686,6 @@ components:
       value:
         batchId: qwerty12345
         message: successfully deleted
-    Error500Response:
-      description: Unexpected error during processing the request.
-      summary: Unexpected error.
-      value:
-        message: Unexpected error during processing the request.
   parameters:
     RequestIdPathParam:
       description: The unique request identifier.
@@ -747,9 +745,8 @@ components:
     Error500:
       content:
         application/json:
-          examples:
-            Error500:
-              $ref: '#/components/examples/Error500Response'
+          example:
+            message: Unexpected error during processing the request.
           schema:
             $ref: '#/components/schemas/BasicErrorResponse'
       description: Unexpected error while processing request.
@@ -894,31 +891,11 @@ components:
     TrnValidateBatchRequest:
       allOf:
       - $ref: '#/components/schemas/BatchRequest'
-      - description: Contains required properties for batch of tax registration numbers
-          validation request
-        properties:
-          trns:
-            description: List of tax registration numbers
-            items:
-              $ref: '#/components/schemas/TrnValidateRequest'
-            type: array
-        required:
-        - trns
-        type: object
+      - $ref: '#/components/schemas/TrnValidateBatchRequest_allOf'
     TrnValidateBatchResponse:
       allOf:
       - $ref: '#/components/schemas/BatchResponse'
-      - description: Contains the required properties for batch of tax registration
-          numbers validation response
-        properties:
-          trns:
-            description: List of tax registration numbers
-            items:
-              $ref: '#/components/schemas/TrnValidateResponse'
-            type: array
-        required:
-        - trns
-        type: object
+      - $ref: '#/components/schemas/TrnValidateBatchResponse_allOf'
     TrnValidateBatchDeleteResponse:
       allOf:
       - $ref: '#/components/schemas/BatchDeleteResponse'
@@ -1195,6 +1172,32 @@ components:
       - INVALID_RANGE
       - LOCATION_VALIDATION_FAILED
       type: string
+    TrnValidateBatchRequest_allOf:
+      description: Contains required properties for batch of tax registration numbers
+        validation request
+      properties:
+        trns:
+          description: List of tax registration numbers
+          items:
+            $ref: '#/components/schemas/TrnValidateRequest'
+          type: array
+      required:
+      - trns
+      type: object
+      example: null
+    TrnValidateBatchResponse_allOf:
+      description: Contains the required properties for batch of tax registration
+        numbers validation response
+      properties:
+        trns:
+          description: List of tax registration numbers
+          items:
+            $ref: '#/components/schemas/TrnValidateResponse'
+          type: array
+      required:
+      - trns
+      type: object
+      example: null
     TrnValidateErrorResponse_errors_inner:
       properties:
         field:
