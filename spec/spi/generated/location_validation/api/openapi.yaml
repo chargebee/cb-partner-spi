@@ -104,8 +104,9 @@ paths:
         "500":
           content:
             application/json:
-              example:
-                message: Unexpected error during processing the request.
+              examples:
+                Error500:
+                  $ref: '#/components/examples/Error500Response'
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -177,8 +178,9 @@ paths:
         "500":
           content:
             application/json:
-              example:
-                message: Unexpected error during processing the request.
+              examples:
+                Error500:
+                  $ref: '#/components/examples/Error500Response'
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -221,10 +223,8 @@ paths:
             examples:
               LocationValidateRequest:
                 $ref: '#/components/examples/LocationValidateRequest'
-                value: null
               LocationValidateRequestAdditional:
                 $ref: '#/components/examples/LocationValidateRequestAdditional'
-                value: null
             schema:
               $ref: '#/components/schemas/LocationValidationEvidence'
       responses:
@@ -234,10 +234,8 @@ paths:
               examples:
                 LocationValidateResponse:
                   $ref: '#/components/examples/LocationValidateResponse'
-                  value: null
                 LocationValidateResponseAdditional:
                   $ref: '#/components/examples/LocationValidateResponseAdditional'
-                  value: null
               schema:
                 $ref: '#/components/schemas/LocationValidateResponse'
           description: Response to validate the location submitted successfully.
@@ -256,8 +254,9 @@ paths:
         "500":
           content:
             application/json:
-              example:
-                message: Unexpected error during processing the request.
+              examples:
+                Error500:
+                  $ref: '#/components/examples/Error500Response'
               schema:
                 $ref: '#/components/schemas/BasicErrorResponse'
           description: Unexpected error while processing request.
@@ -328,6 +327,11 @@ components:
           phone: IN
           taxRegistrationNumber: FR
           address: US
+    Error500Response:
+      description: Unexpected error during processing the request.
+      summary: Unexpected error.
+      value:
+        message: Unexpected error during processing the request.
   parameters:
     MerchantId:
       description: Merchant's domain name will be sent by Chargebee
@@ -355,8 +359,9 @@ components:
     Error500:
       content:
         application/json:
-          example:
-            message: Unexpected error during processing the request.
+          examples:
+            Error500:
+              $ref: '#/components/examples/Error500Response'
           schema:
             $ref: '#/components/schemas/BasicErrorResponse'
       description: Unexpected error while processing request.
