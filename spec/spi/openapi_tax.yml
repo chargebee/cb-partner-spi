@@ -1133,7 +1133,7 @@ components:
           - Both fields contain the same values when the shipping and billing addresses are the same, when the customer has no shipping address, or when billing-address sourcing applies. Identical values do not mean that the customer has a separate ship-to address.
           - It is omitted when the customer has no billing address.
 
-        Use `billingAddress` when the tax provider needs both a bill-to and a ship-to address to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
+        Use `billingAddress` when the tax provider needs customer billing address instead of shipping address to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
       required:
         - customerCode
         - address
