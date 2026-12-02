@@ -1127,10 +1127,10 @@ components:
         The details of the Customer.
 
         **Addresses**
-        - `address` is the customer's taxable address (usually the shipping address). It is mandatory.
+        - `address` is the address Chargebee uses for tax. It is mandatory. It is usually the shipping address, but it is the billing address when the customer has no shipping address, or when billing-address sourcing applies (for example, for products configured as digital services, or for EU/UK customers when the site is set to use the billing address for VAT).
         - `billingAddress` is the customer's billing address. It is optional and is sent in addition to `address`.
-          - If the customer's shipping and billing addresses are the same, `address` and `billingAddress` contain the same values.
-          - If they differ, `address` holds the shipping (taxable) address and `billingAddress` holds the billing address.
+          - If the shipping and billing addresses differ, `address` is the shipping address and `billingAddress` is the billing address. When billing-address sourcing applies, both fields contain the billing address.
+          - Both fields contain the same values when the shipping and billing addresses are the same, when the customer has no shipping address, or when billing-address sourcing applies. Identical values do not mean that the customer has a separate ship-to address.
           - It is omitted when the customer has no billing address.
 
         Use `billingAddress` when the tax provider needs both a bill-to and a ship-to address to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
@@ -1823,7 +1823,7 @@ components:
               - id: taxCode
                 value: PT12312
     TaxEstimationRequestWithBillingAddress:
-      description: A sample tax estimation request where the customer's billing address differs from the shipping (taxable) address. `address` carries the shipping address and `billingAddress` carries the billing address. If both were the same, both fields would contain the same values.
+      description: A sample tax estimation request where the customer's billing address differs from the shipping address. `address` is the shipping address, which Chargebee uses for tax, and `billingAddress` is the billing address.
       value:
         seller:
           address:
