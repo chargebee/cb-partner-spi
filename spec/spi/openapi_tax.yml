@@ -1126,6 +1126,13 @@ components:
           items:
             $ref: '#/components/schemas/TypedAddress'
           maxItems: 5
+          example:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         hasNexus:
           type: boolean
           description: "Determines whether a tax nexus exists between the Seller and the tax authority at the address provided."
@@ -1167,6 +1174,19 @@ components:
           items:
             $ref: '#/components/schemas/TypedAddress'
           maxItems: 5
+          example:
+            - line1: 1 Market Street
+              city: San Francisco
+              state: CA
+              postalCode: '94105'
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '07102'
+              country: US
+              type: BILL_TO
         taxRegistrationNumber:
           $ref: '#/components/schemas/TaxRegistrationNumber'
         taxIdentifiers:
@@ -1340,6 +1360,7 @@ components:
         - SHIP_FROM
         - SHIP_TO
         - BILL_TO
+      example: BILL_TO
     TypedAddress:
       description: An address tagged with its role in the transaction. It has every `Address` field plus `type`.
       allOf:
@@ -1350,6 +1371,13 @@ components:
           properties:
             type:
               $ref: '#/components/schemas/AddressType'
+      example:
+        line1: 59, Starlight Avenue
+        city: Newark
+        state: NJ
+        postalCode: '07102'
+        country: US
+        type: BILL_TO
     VoidRequest:
       type: object
       description: The request to void an invoice or credit note.
@@ -1505,6 +1533,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -1514,6 +1549,19 @@ components:
             state: NJ
             country: US
             postalCode: '98712'
+          addresses:
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: BILL_TO
         estimateDateTime: '2022-11-01T10:42:08.131+05:30'
         currency: USD
         lineItems:
@@ -1599,6 +1647,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -1608,6 +1663,19 @@ components:
             state: NY
             country: US
             postalCode: '10001'
+          addresses:
+            - line1: 20 W 34th St
+              city: New York
+              state: NY
+              postalCode: '10001'
+              country: US
+              type: SHIP_TO
+            - line1: 20 W 34th St
+              city: New York
+              state: NY
+              postalCode: '10001'
+              country: US
+              type: BILL_TO
         estimateDateTime: '2022-11-01T10:42:08.131+05:30'
         currency: USD
         lineItems:
@@ -1703,6 +1771,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -1712,6 +1787,19 @@ components:
             state: NJ
             country: US
             postalCode: '98712'
+          addresses:
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: BILL_TO
         estimateDateTime: '2022-11-01T10:42:08.131+05:30'
         currency: USD
         lineItems:
@@ -1793,6 +1881,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -1802,6 +1897,19 @@ components:
             state: NJ
             country: US
             postalCode: '98712'
+          addresses:
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: BILL_TO
           taxIdentifiers:
             - id: exemptionCode
               value: ex_gg1s2149812312
@@ -1827,6 +1935,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -1836,6 +1951,19 @@ components:
             state: NJ
             country: US
             postalCode: '98712'
+          addresses:
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: BILL_TO
           taxIdentifiers:
             - id: exemptionCode
               value: ex_gg1s2149812312
@@ -1866,12 +1994,12 @@ components:
             country: US
             postalCode: '21230'
           addresses:
-            - type: SHIP_FROM
-              line1: 412 63rd South Avenue
+            - line1: 412 63rd South Avenue
               city: Baltimore
               state: MD
-              country: US
               postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -1882,18 +2010,18 @@ components:
             country: US
             postalCode: '94105'
           addresses:
-            - type: SHIP_TO
-              line1: 1 Market Street
+            - line1: 1 Market Street
               city: San Francisco
               state: CA
-              country: US
               postalCode: '94105'
-            - type: BILL_TO
-              line1: 59, Starlight Avenue
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
               city: Newark
               state: NJ
-              country: US
               postalCode: '07102'
+              country: US
+              type: BILL_TO
         estimateDateTime: '2027-01-15T10:42:08.131-08:00'
         currency: USD
         lineItems:
@@ -1991,6 +2119,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -2000,6 +2135,19 @@ components:
             state: NJ
             country: US
             postalCode: '98712'
+          addresses:
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: BILL_TO
         subtotal: 100
         exemptAmount: 0
         discountAmount: 0
@@ -2122,6 +2270,13 @@ components:
             state: MD
             country: US
             postalCode: "21230"
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: "21230"
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -2131,6 +2286,19 @@ components:
             state: NY
             country: US
             postalCode: "10001"
+          addresses:
+            - line1: "20 W 34th St"
+              city: New York
+              state: NY
+              postalCode: "10001"
+              country: US
+              type: SHIP_TO
+            - line1: "20 W 34th St"
+              city: New York
+              state: NY
+              postalCode: "10001"
+              country: US
+              type: BILL_TO
         subtotal: 91.85
         exemptAmount: 0
         discountAmount: 0
@@ -2195,6 +2363,13 @@ components:
             state: MD
             country: US
             postalCode: "21230"
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: "21230"
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -2204,6 +2379,19 @@ components:
             state: NY
             country: US
             postalCode: "10001"
+          addresses:
+            - line1: "20 W 34th St"
+              city: New York
+              state: NY
+              postalCode: "10001"
+              country: US
+              type: SHIP_TO
+            - line1: "20 W 34th St"
+              city: New York
+              state: NY
+              postalCode: "10001"
+              country: US
+              type: BILL_TO
           locationEvidence:
             ip: 127.0.0.1
             bin: 457200
@@ -2352,6 +2540,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -2361,6 +2556,19 @@ components:
             state: NJ
             country: US
             postalCode: '98712'
+          addresses:
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: SHIP_TO
+            - line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              postalCode: '98712'
+              country: US
+              type: BILL_TO
         subtotal: 100
         exemptAmount: 0
         discountAmount: 0
@@ -2451,6 +2659,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              postalCode: '21230'
+              country: US
+              type: SHIP_FROM
         customer:
           name: John Doe
           customerCode: customer_test
@@ -2460,6 +2675,19 @@ components:
             state: NY
             country: US
             postalCode: '10001'
+          addresses:
+            - line1: 20 W 34th St
+              city: New York
+              state: NY
+              postalCode: '10001'
+              country: US
+              type: SHIP_TO
+            - line1: 20 W 34th St
+              city: New York
+              state: NY
+              postalCode: '10001'
+              country: US
+              type: BILL_TO
         currency: USD
         discountAmount: 0
         subtotal: 100
