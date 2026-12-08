@@ -1595,10 +1595,18 @@ components:
     TaxEstimationRequestWithBillingAddress:
       description: "A sample tax estimation request where the customer's billing address\
         \ differs from the shipping address. `address` is the shipping address, which\
-        \ Chargebee uses for tax, and `billingAddress` is the billing address."
+        \ Chargebee uses for tax. `addresses` carries the seller's `SHIP_FROM` address\
+        \ and the customer's `SHIP_TO` and `BILL_TO` addresses."
       value:
         seller:
           address:
+            line1: 412 63rd South Avenue
+            city: Baltimore
+            state: MD
+            country: US
+            postalCode: "21230"
+          addresses:
+          - type: SHIP_FROM
             line1: 412 63rd South Avenue
             city: Baltimore
             state: MD
@@ -1613,7 +1621,14 @@ components:
             state: CA
             country: US
             postalCode: "94105"
-          billingAddress:
+          addresses:
+          - type: SHIP_TO
+            line1: 1 Market Street
+            city: San Francisco
+            state: CA
+            country: US
+            postalCode: "94105"
+          - type: BILL_TO
             line1: "59, Starlight Avenue"
             city: Newark
             state: NJ
@@ -2656,6 +2671,12 @@ components:
         line items.
       example:
         seller:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -2765,6 +2786,12 @@ components:
         estimateDateTime: 2000-01-23T04:56:07.000+00:00
         currency: currency
         customer:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -2777,14 +2804,6 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
-          billingAddress:
-            country: country
-            city: city
-            postalCode: postalCode
-            state: state
-            line3: line3
-            line2: line2
-            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -2918,6 +2937,12 @@ components:
         tax estimation request.
       example:
         seller:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -3308,6 +3333,12 @@ components:
         exemptAmount: 6.027456183070403
         taxAmount: 5.637376656633329
         customer:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -3320,14 +3351,6 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
-          billingAddress:
-            country: country
-            city: city
-            postalCode: postalCode
-            state: state
-            line3: line3
-            line2: line2
-            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -3665,6 +3688,12 @@ components:
       description: The details of an invoice sent to the Tax Service Adapter by Chargebee.
       example:
         seller:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -4057,6 +4086,12 @@ components:
         taxAmount: 5.637376656633329
         documentDateTime: 2000-01-23T04:56:07.000+00:00
         customer:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -4069,14 +4104,6 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
-          billingAddress:
-            country: country
-            city: city
-            postalCode: postalCode
-            state: state
-            line3: line3
-            line2: line2
-            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -4181,6 +4208,12 @@ components:
       description: The details of an invoice as returned by the Tax Service Adapter.
       example:
         seller:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -4575,6 +4608,12 @@ components:
         documentDateTime: 2000-01-23T04:56:07.000+00:00
         status: null
         customer:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -4587,14 +4626,6 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
-          billingAddress:
-            country: country
-            city: city
-            postalCode: postalCode
-            state: state
-            line3: line3
-            line2: line2
-            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -4710,6 +4741,12 @@ components:
         \ refunds can be issued to the Customer."
       example:
         seller:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -5105,6 +5142,12 @@ components:
         taxAmount: 5.637376656633329
         documentDateTime: 2000-01-23T04:56:07.000+00:00
         customer:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -5117,14 +5160,6 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
-          billingAddress:
-            country: country
-            city: city
-            postalCode: postalCode
-            state: state
-            line3: line3
-            line2: line2
-            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -5242,6 +5277,12 @@ components:
         \ be issued to the Customer."
       example:
         seller:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -5640,6 +5681,12 @@ components:
         documentDateTime: 2000-01-23T04:56:07.000+00:00
         status: null
         customer:
+          addresses:
+          - null
+          - null
+          - null
+          - null
+          - null
           address:
             country: country
             city: city
@@ -5652,14 +5699,6 @@ components:
           customerCode: customerCode
           company: company
           taxRegistrationNumber: taxRegistrationNumber
-          billingAddress:
-            country: country
-            city: city
-            postalCode: postalCode
-            state: state
-            line3: line3
-            line2: line2
-            line1: line1
           hasNexus: true
           locationEvidence:
             paymentCountryCode: paymentCountryCode
@@ -5788,6 +5827,12 @@ components:
       description: The details of the seller involved in the transaction including
         company code and address.
       example:
+        addresses:
+        - null
+        - null
+        - null
+        - null
+        - null
         address:
           country: country
           city: city
@@ -5806,6 +5851,14 @@ components:
           type: string
         address:
           $ref: '#/components/schemas/Address'
+        addresses:
+          description: |-
+            The seller's addresses, each tagged with its role in the transaction. It is optional and is sent in addition to `address`.
+            - `SHIP_FROM` is the address the goods or services are sold from. It holds the same values as `address`.
+          items:
+            $ref: '#/components/schemas/TypedAddress'
+          maxItems: 5
+          type: array
         hasNexus:
           description: Determines whether a tax nexus exists between the Seller and
             the tax authority at the address provided.
@@ -5820,13 +5873,19 @@ components:
 
         **Addresses**
         - `address` is the address Chargebee uses for tax. It is mandatory. It is usually the shipping address, but it is the billing address when the customer has no shipping address, or when billing-address sourcing applies (for example, for products configured as digital services, or for EU/UK customers when the site is set to use the billing address for VAT).
-        - `billingAddress` is the customer's billing address. It is optional and is sent in addition to `address`.
-          - If the shipping and billing addresses differ, `address` is the shipping address and `billingAddress` is the billing address. When billing-address sourcing applies, both fields contain the billing address.
-          - Both fields contain the same values when the shipping and billing addresses are the same, when the customer has no shipping address, or when billing-address sourcing applies. Identical values do not mean that the customer has a separate ship-to address.
-          - It is omitted when the customer has no billing address.
+        - `addresses` lists the customer's addresses. Each entry has the `Address` fields plus a `type`. It is optional and is sent in addition to `address`.
+          - `SHIP_TO` is the customer's shipping address. It is omitted when the customer has no shipping address.
+          - `BILL_TO` is the customer's billing address. It is omitted when the customer has no billing address.
+          - `SHIP_TO` and `BILL_TO` can contain the same values. Identical values do not mean that the customer has a separate ship-to address.
 
-        Use `billingAddress` when the tax provider needs customer billing address instead of shipping address to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
+        Use `addresses` when the tax provider needs both the bill-to and ship-to addresses to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
       example:
+        addresses:
+        - null
+        - null
+        - null
+        - null
+        - null
         address:
           country: country
           city: city
@@ -5839,14 +5898,6 @@ components:
         customerCode: customerCode
         company: company
         taxRegistrationNumber: taxRegistrationNumber
-        billingAddress:
-          country: country
-          city: city
-          postalCode: postalCode
-          state: state
-          line3: line3
-          line2: line2
-          line1: line1
         hasNexus: true
         locationEvidence:
           paymentCountryCode: paymentCountryCode
@@ -5878,8 +5929,13 @@ components:
           type: string
         address:
           $ref: '#/components/schemas/Address'
-        billingAddress:
-          $ref: '#/components/schemas/Address'
+        addresses:
+          description: "The customer's addresses, each tagged with its role in the\
+            \ transaction. See **Addresses** above."
+          items:
+            $ref: '#/components/schemas/TypedAddress'
+          maxItems: 5
+          type: array
         taxRegistrationNumber:
           description: "The tax registration number of a business in a country. For\
             \ example, this is the GSTIN for India or the VAT number for EU or Australia."
@@ -6092,6 +6148,28 @@ components:
           maxLength: 2
           type: string
       type: object
+    AddressType:
+      description: |-
+        The role of an address in the transaction.
+        - `SHIP_FROM`: the seller's address the goods or services are sold from.
+        - `SHIP_TO`: the customer's shipping address.
+        - `BILL_TO`: the customer's billing address.
+      enum:
+      - SHIP_FROM
+      - SHIP_TO
+      - BILL_TO
+      type: string
+    TypedAddress:
+      allOf:
+      - $ref: '#/components/schemas/Address'
+      - properties:
+          type:
+            $ref: '#/components/schemas/AddressType'
+        required:
+        - type
+        type: object
+      description: An address tagged with its role in the transaction. It has every
+        `Address` field plus `type`.
     VoidRequest:
       description: The request to void an invoice or credit note.
       example:

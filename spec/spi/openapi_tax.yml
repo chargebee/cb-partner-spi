@@ -1118,6 +1118,14 @@ components:
           $ref: '#/components/schemas/TaxRegistrationNumber'
         address:
           $ref: '#/components/schemas/Address'
+        addresses:
+          type: array
+          description: |-
+            The seller's addresses, each tagged with its role in the transaction. It is optional and is sent in addition to `address`.
+            - `SHIP_FROM` is the address the goods or services are sold from. It holds the same values as `address`.
+          items:
+            $ref: '#/components/schemas/TypedAddress'
+          maxItems: 5
         hasNexus:
           type: boolean
           description: "Determines whether a tax nexus exists between the Seller and the tax authority at the address provided."
@@ -1128,12 +1136,12 @@ components:
 
         **Addresses**
         - `address` is the address Chargebee uses for tax. It is mandatory. It is usually the shipping address, but it is the billing address when the customer has no shipping address, or when billing-address sourcing applies (for example, for products configured as digital services, or for EU/UK customers when the site is set to use the billing address for VAT).
-        - `billingAddress` is the customer's billing address. It is optional and is sent in addition to `address`.
-          - If the shipping and billing addresses differ, `address` is the shipping address and `billingAddress` is the billing address. When billing-address sourcing applies, both fields contain the billing address.
-          - Both fields contain the same values when the shipping and billing addresses are the same, when the customer has no shipping address, or when billing-address sourcing applies. Identical values do not mean that the customer has a separate ship-to address.
-          - It is omitted when the customer has no billing address.
+        - `addresses` lists the customer's addresses. Each entry has the `Address` fields plus a `type`. It is optional and is sent in addition to `address`.
+          - `SHIP_TO` is the customer's shipping address. It is omitted when the customer has no shipping address.
+          - `BILL_TO` is the customer's billing address. It is omitted when the customer has no billing address.
+          - `SHIP_TO` and `BILL_TO` can contain the same values. Identical values do not mean that the customer has a separate ship-to address.
 
-        Use `billingAddress` when the tax provider needs customer billing address instead of shipping address to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
+        Use `addresses` when the tax provider needs both the bill-to and ship-to addresses to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
       required:
         - customerCode
         - address
@@ -1153,8 +1161,12 @@ components:
           maxLength: 50
         address:
           $ref: '#/components/schemas/Address'
-        billingAddress:
-          $ref: '#/components/schemas/Address'
+        addresses:
+          type: array
+          description: "The customer's addresses, each tagged with its role in the transaction. See **Addresses** above."
+          items:
+            $ref: '#/components/schemas/TypedAddress'
+          maxItems: 5
         taxRegistrationNumber:
           $ref: '#/components/schemas/TaxRegistrationNumber'
         taxIdentifiers:
@@ -1317,6 +1329,27 @@ components:
           type: string
           description: The country of the address following the ISO 3166-1 alpha-2 standard.
           maxLength: 2
+    AddressType:
+      type: string
+      description: |-
+        The role of an address in the transaction.
+        - `SHIP_FROM`: the seller's address the goods or services are sold from.
+        - `SHIP_TO`: the customer's shipping address.
+        - `BILL_TO`: the customer's billing address.
+      enum:
+        - SHIP_FROM
+        - SHIP_TO
+        - BILL_TO
+    TypedAddress:
+      description: An address tagged with its role in the transaction. It has every `Address` field plus `type`.
+      allOf:
+        - $ref: '#/components/schemas/Address'
+        - type: object
+          required:
+            - type
+          properties:
+            type:
+              $ref: '#/components/schemas/AddressType'
     VoidRequest:
       type: object
       description: The request to void an invoice or credit note.
@@ -1823,7 +1856,7 @@ components:
               - id: taxCode
                 value: PT12312
     TaxEstimationRequestWithBillingAddress:
-      description: A sample tax estimation request where the customer's billing address differs from the shipping address. `address` is the shipping address, which Chargebee uses for tax, and `billingAddress` is the billing address.
+      description: A sample tax estimation request where the customer's billing address differs from the shipping address. `address` is the shipping address, which Chargebee uses for tax. `addresses` carries the seller's `SHIP_FROM` address and the customer's `SHIP_TO` and `BILL_TO` addresses.
       value:
         seller:
           address:
@@ -1832,6 +1865,13 @@ components:
             state: MD
             country: US
             postalCode: '21230'
+          addresses:
+            - type: SHIP_FROM
+              line1: 412 63rd South Avenue
+              city: Baltimore
+              state: MD
+              country: US
+              postalCode: '21230'
         customer:
           name: John Doe
           customerCode: customer_test
@@ -1841,12 +1881,19 @@ components:
             state: CA
             country: US
             postalCode: '94105'
-          billingAddress:
-            line1: 59, Starlight Avenue
-            city: Newark
-            state: NJ
-            country: US
-            postalCode: '07102'
+          addresses:
+            - type: SHIP_TO
+              line1: 1 Market Street
+              city: San Francisco
+              state: CA
+              country: US
+              postalCode: '94105'
+            - type: BILL_TO
+              line1: 59, Starlight Avenue
+              city: Newark
+              state: NJ
+              country: US
+              postalCode: '07102'
         estimateDateTime: '2027-01-15T10:42:08.131-08:00'
         currency: USD
         lineItems:
