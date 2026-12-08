@@ -6103,7 +6103,7 @@ components:
         addresses:
           description: |-
             The seller's addresses, each tagged with its role in the transaction. It is optional and is sent in addition to `address`.
-            - `SHIP_FROM` is the address the goods or services are sold from. It holds the same values as `address`.
+            - `SHIP_FROM` is the address the goods or services are sold from.
           example:
           - line1: 412 63rd South Avenue
             city: Baltimore
