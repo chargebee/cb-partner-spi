@@ -1195,11 +1195,10 @@ paths:
 
         This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
 
-        Requires an OAuth 2.0 access token authorized via the merchant OAuth flow. The Chargebee merchant must authorize the e-invoicing app via the OAuth flow to allow it to make authenticated POST calls to this endpoint.
+        Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForInvoice
       security:
-        - authorizationCode:
-            - einvoicing.status
+        - ApiKeyAuth: []
       servers:
         - url: https://{domain}.chargebee.com
           description: Callback server for invoice document status
@@ -1318,11 +1317,10 @@ paths:
 
         This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
 
-        Requires an OAuth 2.0 access token authorized via the merchant OAuth flow. The Chargebee merchant must authorize the e-invoicing app via the OAuth flow to allow it to make authenticated POST calls to this endpoint.
+        Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForCreditNote
       security:
-        - authorizationCode:
-            - write_access
+        - ApiKeyAuth: []
       servers:
         - url: https://{domain}.chargebee.com
           description: Callback server for invoice document status
@@ -3010,11 +3008,3 @@ components:
       type: apiKey
       in: header
       name: X-CB-Authorization
-    authorizationCode:
-      type: oauth2
-      flows:
-        authorizationCode:
-          authorizationUrl: https://app.chargebee.com/oauth2/authorize
-          tokenUrl: https://app.chargebee.com/oauth2/token
-          scopes:
-            write_access: "Post e-invoicing document status to Chargebee"

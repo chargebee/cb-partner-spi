@@ -1025,7 +1025,7 @@ paths:
 
         This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
 
-        Requires an OAuth 2.0 access token authorized via the merchant OAuth flow. The Chargebee merchant must authorize the e-invoicing app via the OAuth flow to allow it to make authenticated POST calls to this endpoint.
+        Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForInvoice
       parameters:
       - description: Unique identifier of the submitted document.
@@ -1063,8 +1063,7 @@ paths:
         "500":
           description: Internal server error. Retry may be attempted by the sender.
       security:
-      - authorizationCode:
-        - einvoicing.status
+      - ApiKeyAuth: []
       servers:
       - description: Callback server for invoice document status
         url: "https://{domain}.chargebee.com"
@@ -1137,7 +1136,7 @@ paths:
 
         This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
 
-        Requires an OAuth 2.0 access token authorized via the merchant OAuth flow. The Chargebee merchant must authorize the e-invoicing app via the OAuth flow to allow it to make authenticated POST calls to this endpoint.
+        Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForCreditNote
       parameters:
       - description: Unique identifier of the submitted document.
@@ -1175,8 +1174,7 @@ paths:
         "500":
           description: Internal server error. Retry may be attempted by the sender.
       security:
-      - authorizationCode:
-        - write_access
+      - ApiKeyAuth: []
       servers:
       - description: Callback server for invoice document status
         url: "https://{domain}.chargebee.com"
@@ -3161,12 +3159,4 @@ components:
       in: header
       name: X-CB-Authorization
       type: apiKey
-    authorizationCode:
-      flows:
-        authorizationCode:
-          authorizationUrl: https://app.chargebee.com/oauth2/authorize
-          scopes:
-            write_access: Post e-invoicing document status to Chargebee
-          tokenUrl: https://app.chargebee.com/oauth2/token
-      type: oauth2
 
