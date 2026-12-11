@@ -143,8 +143,7 @@
                 "group": "Authorization",
                 "pages": [
                   "api-reference/einvoicing-spi/docs/authorization/overview",
-                  "api-reference/einvoicing-spi/docs/authorization/chargebee_to_adapter",
-                  "api-reference/einvoicing-spi/docs/authorization/adapter_to_chargebee"
+                  "api-reference/einvoicing-spi/docs/authorization/chargebee_to_adapter"
                 ]
               },
               {
