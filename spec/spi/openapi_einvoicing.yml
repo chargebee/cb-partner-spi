@@ -228,22 +228,6 @@ paths:
               --url https://partner.app.com/einvoicing/activations?business_entity_id=595e13fd-68b0-40c2-ade3-9780ce339d97 \
               --header 'Content-Type: application/json' \
               --header 'Authorization: {"api_key": … }'
-        - lang: cURL
-          label: Invoice rejected (includes related application response)
-          source: |
-            curl --request POST \
-              --url https://{domain}.chargebee.com/api/v2/invoices/{document_id}/einvoice_status \
-              --header 'Authorization: Bearer <token>' \
-              --header 'Content-Type: application/x-www-form-urlencoded' \
-              --data-urlencode 'einvoicing_provider_id=avalara' \
-              --data-urlencode 'status=REJECTED' \
-              --data-urlencode 'timestamp=2025-09-04T08:17:30.112Z' \
-              --data-urlencode 'related_documents[0][document_id]=appresp_7gH1KLM' \
-              --data-urlencode 'related_documents[0][document_type]=ubl-applicationresponse' \
-              --data-urlencode 'related_documents[0][status]=SUCCESS' \
-            --data-urlencode 'related_documents[0][flow]=INBOUND' \
-              --data-urlencode 'related_documents[0][timestamp]=2025-09-04T08:17:23.380Z' \
-              --data-urlencode 'related_documents[0][provider_response]={"source":"avalara","received_at":"2025-12-29T12:17:47.791Z","payload":{"id":"ad110f2d-9d0a-4435-a8ea-a36caaceb8c7","companyId":"304382fd-1268-4e7b-86db-a8d51ff309d5","status":"Complete"}}'
   /einvoicing/data_input_fields:
     get:
       tags:
@@ -1195,11 +1179,10 @@ paths:
 
         This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
 
-        Requires an OAuth 2.0 access token authorized via the merchant OAuth flow. The Chargebee merchant must authorize the e-invoicing app via the OAuth flow to allow it to make authenticated POST calls to this endpoint.
+        Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForInvoice
       security:
-        - authorizationCode:
-            - einvoicing.status
+        - ChargebeeApiKey: []
       servers:
         - url: https://{domain}.chargebee.com
           description: Callback server for invoice document status
@@ -1255,7 +1238,7 @@ paths:
           source: |
             curl --request POST \
               --url https://{domain}.chargebee.com/api/v2/invoices/{document_id}/einvoice_status \
-              --header 'Authorization: Bearer <token>' \
+              --user '{site_api_key}:' \
               --header 'Content-Type: application/x-www-form-urlencoded' \
               --data-urlencode 'einvoicing_provider_id=avalara' \
               --data-urlencode 'status=ACCEPTED' \
@@ -1282,7 +1265,7 @@ paths:
           source: |
             curl --request POST \
               --url https://{domain}.chargebee.com/api/v2/invoices/{document_id}/einvoice_status \
-              --header 'Authorization: Bearer <token>' \
+              --user '{site_api_key}:' \
               --header 'Content-Type: application/x-www-form-urlencoded' \
               --data-urlencode 'einvoicing_provider_id=avalara' \
               --data-urlencode 'status=FAILED' \
@@ -1295,7 +1278,7 @@ paths:
           source: |
             curl --request POST \
               --url https://{domain}.chargebee.com/api/v2/invoices/{document_id}/einvoice_status \
-              --header 'Authorization: Bearer <token>' \
+              --user '{site_api_key}:' \
               --header 'Content-Type: application/x-www-form-urlencoded' \
               --data-urlencode 'einvoicing_provider_id=avalara' \
               --data-urlencode 'status=REJECTED' \
@@ -1303,6 +1286,7 @@ paths:
               --data-urlencode 'related_documents[0][document_id]=appresp_7gH1KLM' \
               --data-urlencode 'related_documents[0][document_type]=ubl-applicationresponse' \
               --data-urlencode 'related_documents[0][status]=SUCCESS' \
+              --data-urlencode 'related_documents[0][flow]=INBOUND' \
               --data-urlencode 'related_documents[0][timestamp]=2025-09-04T08:17:23.380Z' \
               --data-urlencode 'related_documents[0][provider_response]={"source":"avalara","received_at":"2025-12-29T12:17:47.791Z","payload":{"id":"ad110f2d-9d0a-4435-a8ea-a36caaceb8c7","companyId":"304382fd-1268-4e7b-86db-a8d51ff309d5","status":"Complete"}}'
 
@@ -1318,11 +1302,10 @@ paths:
 
         This endpoint is **idempotent**, repeated submissions with the same `document_id` and `status` will not result in duplicate processing.
 
-        Requires an OAuth 2.0 access token authorized via the merchant OAuth flow. The Chargebee merchant must authorize the e-invoicing app via the OAuth flow to allow it to make authenticated POST calls to this endpoint.
+        Requires the merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty.
       operationId: einvoicingDocumentStatusCallbackForCreditNote
       security:
-        - authorizationCode:
-            - write_access
+        - ChargebeeApiKey: []
       servers:
         - url: https://{domain}.chargebee.com
           description: Callback server for invoice document status
@@ -1378,7 +1361,7 @@ paths:
           source: |
             curl --request POST \
               --url https://{domain}.chargebee.com/api/v2/credit_notes/CN20250205/einvoice_status \
-              --header 'Authorization: Bearer <token>' \
+              --user '{site_api_key}:' \
               --header 'Content-Type: application/x-www-form-urlencoded' \
               --data-urlencode 'einvoicing_provider_id=avalara' \
               --data-urlencode 'status=ACCEPTED' \
@@ -1389,7 +1372,7 @@ paths:
           source: |
             curl --request POST \
               --url https://{domain}.chargebee.com/api/v2/credit_notes/CN20250205/einvoice_status \
-              --header 'Authorization: Bearer <token>' \
+              --user '{site_api_key}:' \
               --header 'Content-Type: application/x-www-form-urlencoded' \
               --data-urlencode 'einvoicing_provider_id=avalara' \
               --data-urlencode 'status=FAILED' \
@@ -3010,11 +2993,7 @@ components:
       type: apiKey
       in: header
       name: X-CB-Authorization
-    authorizationCode:
-      type: oauth2
-      flows:
-        authorizationCode:
-          authorizationUrl: https://app.chargebee.com/oauth2/authorize
-          tokenUrl: https://app.chargebee.com/oauth2/token
-          scopes:
-            write_access: "Post e-invoicing document status to Chargebee"
+    ChargebeeApiKey:
+      type: http
+      scheme: basic
+      description: "The merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty. The adapter uses it to call Chargebee's e-invoicing status callbacks."
