@@ -208,5 +208,23 @@
     "ga4": {
       "measurementId": "G‑EJ2MQ2ENV4"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/api-reference/partner-spis/overview",
+      "destination": "/api-reference/partner-spi/overview"
+    },
+    {
+      "source": "/api-reference/app-onboarding/guide",
+      "destination": "/app-onboarding/guide"
+    },
+    {
+      "source": "/api-reference/tax-reg-number-validate/docs/Authorization",
+      "destination": "/api-reference/tax-spi/docs/authorization"
+    },
+    {
+      "source": "/api-reference/einvoicing-spi/docs/authorization/adapter_to_chargebee",
+      "destination": "/api-reference/einvoicing-spi/docs/authorization/overview"
+    }
+  ]
 }
