@@ -2098,6 +2098,11 @@ components:
                 type: string
                 description: A unique identifier for the individual line within the
                   document.
+              name:
+                type: string
+                description: |
+                  Name of the item (plan, addon or charge) billed on this line, such as the item name (BT-153).
+                  Optional. When it is absent, use `description` as the line title.
               description:
                 type: string
                 description: A textual note that gives unstructured information that
@@ -2118,6 +2123,14 @@ components:
                 type: string
                 description: The unique identifier (in Chargebee) of the product corresponding
                   to the line.
+              date_from:
+                type: string
+                format: date
+                description: Start of the service period billed on this line (BT-134), in the site timezone. Format "YYYY-MM-DD".
+              date_to:
+                type: string
+                format: date
+                description: End of the service period billed on this line (BT-135), in the site timezone. Format "YYYY-MM-DD".
               subscription_custom_fields:
                 description: |
                   Subscription custom fields for this line's subscription.
@@ -2152,8 +2165,7 @@ components:
               - description
               - amount
               - quantity
-              - name
-              - classifiedTaxCategory
+              - classified_tax_category
         tax_total:
           type: object
           description: Represents the total tax details for the document.
