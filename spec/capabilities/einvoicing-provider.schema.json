@@ -76,28 +76,9 @@
             "$ref": "#/definitions/CredentialConfiguration"
           }
         },
-        "chargebee_oauth": {
-          "type": "object",
-          "description": "OAuth authentication configuration for integrating Chargebee with the E-invoicing provider. Specifies the OAuth type and the redirect URI used for the authorization callback.",
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "OAUTH2"
-              ],
-              "description": "The OAuth type."
-            },
-            "redirect_uri": {
-              "type": "string",
-              "format": "uri",
-              "description": "The redirect URI to which the E-invoicing provider will send the authorization code after successful authentication."
-            }
-          },
-          "required": ["type", "redirect_uri"]
-        },
         "webhook_configuration": {
           "type": "object",
-          "description": "Defines how the E-invoicing provider sends webhook notifications to Chargebee, including endpoint URL and authentication details.",
+          "description": "For Chargebee internal adapters only. Defines how the E-invoicing provider sends webhook notifications to Chargebee, including endpoint URL and authentication details. Partner adapters must not set this field; they report status through the Chargebee e-invoicing status callbacks.",
           "properties": {
             "endpoint_url": {
               "type": "string",
@@ -169,29 +150,7 @@
               "name": "Avalara API Key",
               "type": "text"
             }
-          ],
-          "chargebee_oauth": {
-            "type": "OAUTH2",
-            "redirect_uri": "https://app.chargebee.com/oauth/callback"
-          },
-          "webhook_configuration": {
-            "endpoint_url": "https://app.chargebee.com/einvoicing/webhooks/<einvoicing_provider_id>",
-            "webhook_authentication": {
-              "type": "HMAC",
-              "location": "body",
-              "field_path": "items[0].signature.value",
-              "algorithm_path": "items[0].signature.algorithm",
-              "fields": [
-                {
-                  "id": "webhook_secret_key",
-                  "name": "Avalara Webhook Secret",
-                  "type": "password",
-                  "is_required": true,
-                  "is_sensitive": true
-                }
-              ]
-            }
-          }
+          ]
         }
       ],
       "title": "APIConfiguration"
