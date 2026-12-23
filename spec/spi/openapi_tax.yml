@@ -1149,6 +1149,10 @@ components:
           - `SHIP_TO` and `BILL_TO` can contain the same values. Identical values do not mean that the customer has a separate ship-to address.
 
         Use `addresses` when the tax provider needs both the bill-to and ship-to addresses to determine tax, for example to apply sourcing rules for SaaS and digital products that depend on where the buyer is located. Tax providers that do not need it can ignore it.
+
+        **Tax exemption**
+        - `isTaxExempt` is `true` when the customer is marked as tax exempt in Chargebee.
+        - When it is `true`, do not charge tax on any line item. Return each line item with `taxExemptType` set to `CUSTOMER_EXEMPT`.
       required:
         - customerCode
         - address
@@ -1195,6 +1199,9 @@ components:
           items:
             $ref: '#/components/schemas/FieldItem'
           maxItems: 10
+        isTaxExempt:
+          type: boolean
+          description: "Whether the customer is marked as tax exempt in Chargebee. See **Tax exemption** above."
         hasNexus:
           type: boolean
           description: "Determines whether a tax nexus exists between the Seller and the tax authority at the address provided."
@@ -1872,7 +1879,7 @@ components:
                 taxableAmount: 100
                 taxAmount: 2.5
     TaxEstimationRequestWithCustomerExemption:
-      description: A sample tax estimation request for a tax-exempt customer using an exemption code.
+      description: A sample tax estimation request for a customer marked as tax exempt in Chargebee, with a provider-specific exemption code.
       value:
         seller:
           address:
@@ -1913,6 +1920,7 @@ components:
           taxIdentifiers:
             - id: exemptionCode
               value: ex_gg1s2149812312
+          isTaxExempt: true
         estimateDateTime: '2022-11-01T10:42:08.131+05:30'
         currency: USD
         lineItems:
@@ -2059,6 +2067,7 @@ components:
               value: ex_gg1s2149812312
             - id: category
               value: category1
+          isTaxExempt: true
         estimateDateTime: '2022-11-01T10:42:08.131+05:30'
         currency: USD
         discountAmount: 0
