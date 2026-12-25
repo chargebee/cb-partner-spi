@@ -5,7 +5,7 @@ Chargebee Partners can leverage this SPI to develop apps that seamlessly integra
 
 
 ## What are the available Chargebee Partner SPI? 
-Currently, Chargebee offer SPI for the following capabilities:
+Currently, Chargebee offers SPI for the following capabilities:
 
 - [Tax](https://spidocs.chargebee.com/api-reference/partner-spi/overview)
 - [Tax Registration Number Validation](https://spidocs.chargebee.com/api-reference/partner-spi/overview)
@@ -45,7 +45,7 @@ If you are building your application with java, you can use any active library v
 implementation 'com.chargebee:cb-partner-spi:${version}'
 ```
 
-Following sample Java code demonstrates how to use the APIs and models from this project:
+The following sample Java code demonstrates how to use the APIs and models from this project:
 
 ```java
 

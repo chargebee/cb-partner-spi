@@ -2,11 +2,11 @@
 
 #### 1.1 Update an Existing SPI
 - Edit the corresponding OpenAPI specification file to update the SPI.  
-  **Example:** Modify a parameter in the `tax-estimate` endpoint located in `spec/spi/open_tax.yml`.
+  **Example:** Modify a parameter in the `tax-estimate` endpoint located in `spec/spi/openapi_tax.yml`.
 
 #### 1.2 Add a New SPI to an Existing OpenAPI Specification
 - Append the new SPI endpoint to the relevant OpenAPI specification file.  
-  **Example:** Add a new endpoint `check/taxability` in `spec/spi/open_tax.yml`.
+  **Example:** Add a new endpoint `check/taxability` in `spec/spi/openapi_tax.yml`.
 
 #### 1.3 Add a New SPI in a New OpenAPI Specification
 - Create a new OpenAPI specification file named `openapi_<capability_name>.yml` inside the `spec/spi/` directory.  
