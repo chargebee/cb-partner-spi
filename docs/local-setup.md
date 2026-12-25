@@ -1,6 +1,6 @@
 ## Setup with Mintlify
 
-- Chargebee uses Mintlify tool to host the SPI docs. Please follow the below steps to setup locally.
+- Chargebee uses the Mintlify tool to host the SPI docs. Please follow the below steps to set it up locally.
 
 #### 1. Install the Mintlify CLI
 - Install the Mintlify CLI globally using npm:
