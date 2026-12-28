@@ -2020,6 +2020,11 @@ components:
             For consolidated / multi-subscription documents, use `lines[].subscription_custom_fields` instead.
           allOf:
             - $ref: '#/components/schemas/custom_fields'
+        subscription_id:
+          type: string
+          description: |
+            Public Chargebee subscription ID for single-subscription documents (set once at document level).
+            For consolidated / multi-subscription documents, use `lines[].subscription_id` instead.
         billing_reference:
           type: array
           description: A group of business terms providing information on one or more preceding invoices. This enhances traceability in workflows where a document is linked to earlier billing records. For credit notes this is essential as they must reference the original invoice they amend.
@@ -2061,6 +2066,9 @@ components:
           type: object
           description: Party responsible for receiving the invoice (i.e., the customer).
           properties:
+            id:
+              type: string
+              description: Public Chargebee customer ID.
             name:
               type: string
               description: Name of the customer party.
@@ -2118,6 +2126,12 @@ components:
                 type: string
                 description: The unique identifier (in Chargebee) of the product corresponding
                   to the line.
+              subscription_id:
+                type: string
+                description: |
+                  Public Chargebee subscription ID for this line's subscription.
+                  Set on consolidated / multi-subscription documents.
+                  For single-subscription documents, see `main_document.subscription_id`.
               subscription_custom_fields:
                 description: |
                   Subscription custom fields for this line's subscription.

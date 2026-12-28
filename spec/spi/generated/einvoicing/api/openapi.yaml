@@ -1968,6 +1968,11 @@ components:
           description: |
             Subscription custom fields for single-subscription documents (set once at document level).
             For consolidated / multi-subscription documents, use `lines[].subscription_custom_fields` instead.
+        subscription_id:
+          description: |
+            Public Chargebee subscription ID for single-subscription documents (set once at document level).
+            For consolidated / multi-subscription documents, use `lines[].subscription_id` instead.
+          type: string
         billing_reference:
           description: A group of business terms providing information on one or more
             preceding invoices. This enhances traceability in workflows where a document
@@ -2868,6 +2873,9 @@ components:
     main_document_accounting_customer_party:
       description: "Party responsible for receiving the invoice (i.e., the customer)."
       properties:
+        id:
+          description: Public Chargebee customer ID.
+          type: string
         name:
           description: Name of the customer party.
           type: string
@@ -2924,6 +2932,12 @@ components:
         item_code:
           description: The unique identifier (in Chargebee) of the product corresponding
             to the line.
+          type: string
+        subscription_id:
+          description: |
+            Public Chargebee subscription ID for this line's subscription.
+            Set on consolidated / multi-subscription documents.
+            For single-subscription documents, see `main_document.subscription_id`.
           type: string
         subscription_custom_fields:
           allOf:
