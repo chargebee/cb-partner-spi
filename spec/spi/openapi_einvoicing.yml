@@ -383,6 +383,7 @@ paths:
                 "amount_due": 114.0,
                 "total_discount": 0.0,
                 "note": "Payment due in 28 days.",
+                "subscription_id": "sub_AzqMDVUe",
                 "accounting_supplier_party": {
                   "name": "Example Seller GmbH",
                   "address": {
@@ -395,6 +396,7 @@ paths:
                   "tax_registration_number": "DE987654321"
                 },
                 "accounting_customer_party": {
+                  "id": "cust_AzqMDVUe",
                   "name": "Example Buyer GmbH",
                   "address": {
                     "line_1": "Berliner Str. 123",
@@ -463,10 +465,10 @@ paths:
                 "tax_date": "2025-04-02",
                 "currency_code": "EUR",
                 "due_date": "2025-04-30",
-                "amount": 114.0,
+                "amount": 228.0,
                 "status": "PAYMENT_DUE",
-                "taxable_amount": 100.0,
-                "amount_due": 114.0,
+                "taxable_amount": 200.0,
+                "amount_due": 228.0,
                 "total_discount": 0.0,
                 "note": "Payment due in 28 days.",
                 "accounting_supplier_party": {
@@ -481,6 +483,7 @@ paths:
                   "tax_registration_number": "DE987654321"
                 },
                 "accounting_customer_party": {
+                  "id": "cust_AzqMDVUe",
                   "name": "Example Buyer GmbH",
                   "address": {
                     "line_1": "Berliner Str. 123",
@@ -508,6 +511,23 @@ paths:
                     "unit_price": 100.0,
                     "amount": 100.0,
                     "item_code": "CONS-APRIL",
+                    "subscription_id": "sub_AzqMDVUe",
+                    "classified_tax_category": [
+                      {
+                        "percentage": 14,
+                        "category": "VAT",
+                        "country": "DE"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "2",
+                    "description": "Support Services - April",
+                    "quantity": 1,
+                    "unit_price": 100.0,
+                    "amount": 100.0,
+                    "item_code": "SUPPORT-APRIL",
+                    "subscription_id": "sub_Bt7nQpLx",
                     "classified_tax_category": [
                       {
                         "percentage": 14,
@@ -518,11 +538,11 @@ paths:
                   }
                 ],
                 "tax_total": {
-                  "tax_amount": 14.0,
+                  "tax_amount": 28.0,
                   "tax_sub_totals": [
                     {
-                      "taxable_amount": 100.0,
-                      "tax_amount": 14.0,
+                      "taxable_amount": 200.0,
+                      "tax_amount": 28.0,
                       "percentage": 14,
                       "country": "DE",
                       "category": "VAT"
@@ -626,12 +646,12 @@ paths:
                     "invoice.tax_date": "2025-04-02",
                     "invoice.currency_code": "EUR",
                     "invoice.due_date": "2025-04-30",
-                    "invoice.amount": 114.0,
+                    "invoice.amount": 228.0,
                     "invoice.note": "Payment due in 28 days.",
                     "business.address.country": "DE",
                     "customer.billing_address.country": "DE",
                     "custom_fields[cf_einvoice_scheme_id]": "9930",
-                    "invoice.tax_total": 14.0,
+                    "invoice.tax_total": 28.0,
                     "line_items": [
                       {
                         "id": "1",
@@ -640,6 +660,7 @@ paths:
                         "unit_price": 100.0,
                         "amount": 100.0,
                         "item_code": "CONS-APRIL",
+                        "subscription_id": "sub_AzqMDVUe",
                         "tax_rate" : "14",
                         "classified_tax_category": {
                           "percentage": 14,
@@ -649,15 +670,16 @@ paths:
                       },
                       {
                         "id": "2",
-                        "description": "TEST Consulting Services - April",
-                        "quantity": 130,
-                        "unit_price": 1000.0,
-                        "amount": 1005.0,
-                        "item_code": "CONS-APRIL",
-                        "tax_rate" : "30",
+                        "description": "Support Services - April",
+                        "quantity": 1,
+                        "unit_price": 100.0,
+                        "amount": 100.0,
+                        "item_code": "SUPPORT-APRIL",
+                        "subscription_id": "sub_Bt7nQpLx",
+                        "tax_rate" : "14",
                         "classified_tax_category": {
-                          "percentage": 30,
-                          "category": "EU VAT",
+                          "percentage": 14,
+                          "category": "VAT",
                           "country": "DE"
                         }
                       }
@@ -686,6 +708,7 @@ paths:
                 "due_date": "2025-04-30",
                 "amount": 50.0,
                 "note": "Credit issued for April billing adjustment.",
+                "subscription_id": "sub_AzqMDVUe",
                 "billing_reference": [
                   "INV-10001"
                 ],
@@ -701,6 +724,7 @@ paths:
                   "tax_registration_number": "DE987654321"
                 },
                 "accounting_customer_party": {
+                  "id": "cust_AzqMDVUe",
                   "name": "Example Buyer GmbH",
                   "address": {
                     "line_1": "Berliner Str. 123",
@@ -771,6 +795,7 @@ paths:
                 "due_date": "2025-04-30",
                 "amount": 50.0,
                 "note": "Credit issued for April billing adjustment.",
+                "subscription_id": "sub_AzqMDVUe",
                 "billing_reference": [
                   "INV-10001"
                 ],
@@ -786,6 +811,7 @@ paths:
                   "tax_registration_number": "DE987654321"
                 },
                 "accounting_customer_party": {
+                  "id": "cust_AzqMDVUe",
                   "name": "Example Buyer GmbH",
                   "address": {
                     "line_1": "Berliner Str. 123",
