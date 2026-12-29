@@ -587,6 +587,109 @@ paths:
               }
             }'
       - lang: cURL
+        label: Consolidated invoice document submission
+        source: |
+          curl --request POST \
+            --url https://partner.app.com/einvoicing/documents \
+            --header 'Content-Type: application/json' \
+            --header 'Authorization: {"api_key" : ... }' \
+            --data '{
+              "id": "INV-20221607",
+              "type": "INVOICE",
+              "country": "DE",
+              "transaction_type": "B2B",
+              "model": "PEPPOL",
+              "document_type": "ubl-invoice",
+              "issue_date": "2025-04-02",
+              "tax_date": "2025-04-02",
+              "currency_code": "EUR",
+              "due_date": "2025-04-30",
+              "amount": 228.0,
+              "status": "PAYMENT_DUE",
+              "taxable_amount": 200.0,
+              "amount_due": 228.0,
+              "total_discount": 0.0,
+              "note": "Payment due in 28 days.",
+              "accounting_supplier_party": {
+                "name": "Example Seller GmbH",
+                "address": {
+                  "line_1": "Hauptstr. 456",
+                  "line_2": "Suite 5",
+                  "zip": "50667",
+                  "city": "Cologne",
+                  "country": "DE"
+                },
+                "tax_registration_number": "DE987654321"
+              },
+              "accounting_customer_party": {
+                "id": "cust_AzqMDVUe",
+                "name": "Example Buyer GmbH",
+                "address": {
+                  "line_1": "Berliner Str. 123",
+                  "line_2": "2nd Floor",
+                  "zip": "10115",
+                  "city": "Berlin",
+                  "country": "DE"
+                },
+                "tax_registration_number": "DE123456789"
+              },
+              "payment_means": [
+                {
+                  "code": "CREDIT_TRANSFER",
+                  "account": "DE89370400440532013000",
+                  "branch_code": "COBADEFFXXX",
+                  "payment_id": "PAY-2024-00987",
+                  "holder": "Example Seller GmbH"
+                }
+              ],
+              "lines": [
+                {
+                  "id": "1",
+                  "description": "Consulting Services - April",
+                  "quantity": 1,
+                  "unit_price": 100.0,
+                  "amount": 100.0,
+                  "item_code": "CONS-APRIL",
+                  "subscription_id": "sub_AzqMDVUe",
+                  "classified_tax_category": [
+                    {
+                      "percentage": 14,
+                      "category": "VAT",
+                      "country": "DE"
+                    }
+                  ]
+                },
+                {
+                  "id": "2",
+                  "description": "Support Services - April",
+                  "quantity": 1,
+                  "unit_price": 100.0,
+                  "amount": 100.0,
+                  "item_code": "SUPPORT-APRIL",
+                  "subscription_id": "sub_Bt7nQpLx",
+                  "classified_tax_category": [
+                    {
+                      "percentage": 14,
+                      "category": "VAT",
+                      "country": "DE"
+                    }
+                  ]
+                }
+              ],
+              "tax_total": {
+                "tax_amount": 28.0,
+                "tax_sub_totals": [
+                  {
+                    "taxable_amount": 200.0,
+                    "tax_amount": 28.0,
+                    "percentage": 14,
+                    "country": "DE",
+                    "category": "VAT"
+                  }
+                ]
+              }
+            }'
+      - lang: cURL
         label: Invoice document submission with overrides
         source: "curl --request POST \\\n  --url https://partner.app.com/einvoicing/documents\
           \ \\\n  --header 'Content-Type: application/json' \\\n  --header 'Authorization:\
