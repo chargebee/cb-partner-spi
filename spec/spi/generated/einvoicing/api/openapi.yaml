@@ -523,6 +523,7 @@ paths:
               "amount_due": 114.0,
               "total_discount": 0.0,
               "note": "Payment due in 28 days.",
+              "subscription_id": "sub_AzqMDVUe",
               "accounting_supplier_party": {
                 "name": "Example Seller GmbH",
                 "address": {
@@ -535,6 +536,7 @@ paths:
                 "tax_registration_number": "DE987654321"
               },
               "accounting_customer_party": {
+                "id": "cust_AzqMDVUe",
                 "name": "Example Buyer GmbH",
                 "address": {
                   "line_1": "Berliner Str. 123",
@@ -585,6 +587,109 @@ paths:
               }
             }'
       - lang: cURL
+        label: Consolidated invoice document submission
+        source: |
+          curl --request POST \
+            --url https://partner.app.com/einvoicing/documents \
+            --header 'Content-Type: application/json' \
+            --header 'Authorization: {"api_key" : ... }' \
+            --data '{
+              "id": "INV-20221607",
+              "type": "INVOICE",
+              "country": "DE",
+              "transaction_type": "B2B",
+              "model": "PEPPOL",
+              "document_type": "ubl-invoice",
+              "issue_date": "2025-04-02",
+              "tax_date": "2025-04-02",
+              "currency_code": "EUR",
+              "due_date": "2025-04-30",
+              "amount": 228.0,
+              "status": "PAYMENT_DUE",
+              "taxable_amount": 200.0,
+              "amount_due": 228.0,
+              "total_discount": 0.0,
+              "note": "Payment due in 28 days.",
+              "accounting_supplier_party": {
+                "name": "Example Seller GmbH",
+                "address": {
+                  "line_1": "Hauptstr. 456",
+                  "line_2": "Suite 5",
+                  "zip": "50667",
+                  "city": "Cologne",
+                  "country": "DE"
+                },
+                "tax_registration_number": "DE987654321"
+              },
+              "accounting_customer_party": {
+                "id": "cust_AzqMDVUe",
+                "name": "Example Buyer GmbH",
+                "address": {
+                  "line_1": "Berliner Str. 123",
+                  "line_2": "2nd Floor",
+                  "zip": "10115",
+                  "city": "Berlin",
+                  "country": "DE"
+                },
+                "tax_registration_number": "DE123456789"
+              },
+              "payment_means": [
+                {
+                  "code": "CREDIT_TRANSFER",
+                  "account": "DE89370400440532013000",
+                  "branch_code": "COBADEFFXXX",
+                  "payment_id": "PAY-2024-00987",
+                  "holder": "Example Seller GmbH"
+                }
+              ],
+              "lines": [
+                {
+                  "id": "1",
+                  "description": "Consulting Services - April",
+                  "quantity": 1,
+                  "unit_price": 100.0,
+                  "amount": 100.0,
+                  "item_code": "CONS-APRIL",
+                  "subscription_id": "sub_AzqMDVUe",
+                  "classified_tax_category": [
+                    {
+                      "percentage": 14,
+                      "category": "VAT",
+                      "country": "DE"
+                    }
+                  ]
+                },
+                {
+                  "id": "2",
+                  "description": "Support Services - April",
+                  "quantity": 1,
+                  "unit_price": 100.0,
+                  "amount": 100.0,
+                  "item_code": "SUPPORT-APRIL",
+                  "subscription_id": "sub_Bt7nQpLx",
+                  "classified_tax_category": [
+                    {
+                      "percentage": 14,
+                      "category": "VAT",
+                      "country": "DE"
+                    }
+                  ]
+                }
+              ],
+              "tax_total": {
+                "tax_amount": 28.0,
+                "tax_sub_totals": [
+                  {
+                    "taxable_amount": 200.0,
+                    "tax_amount": 28.0,
+                    "percentage": 14,
+                    "country": "DE",
+                    "category": "VAT"
+                  }
+                ]
+              }
+            }'
+      - lang: cURL
         label: Invoice document submission with overrides
         source: "curl --request POST \\\n  --url https://partner.app.com/einvoicing/documents\
           \ \\\n  --header 'Content-Type: application/json' \\\n  --header 'Authorization:\
@@ -593,30 +698,37 @@ paths:
           : \"B2B\",\n    \"model\": \"PEPPOL\",\n    \"document_type\": \"ubl-invoice\"\
           ,\n    \"issue_date\": \"2025-04-02\",\n    \"tax_date\": \"2025-04-02\"\
           ,\n    \"currency_code\": \"EUR\",\n    \"due_date\": \"2025-04-30\",\n\
-          \    \"amount\": 114.0,\n    \"status\": \"PAYMENT_DUE\",\n    \"taxable_amount\"\
-          : 100.0,\n    \"amount_due\": 114.0,\n    \"total_discount\": 0.0,\n   \
+          \    \"amount\": 228.0,\n    \"status\": \"PAYMENT_DUE\",\n    \"taxable_amount\"\
+          : 200.0,\n    \"amount_due\": 228.0,\n    \"total_discount\": 0.0,\n   \
           \ \"note\": \"Payment due in 28 days.\",\n    \"accounting_supplier_party\"\
           : {\n      \"name\": \"Example Seller GmbH\",\n      \"address\": {\n  \
           \      \"line_1\": \"Hauptstr. 456\",\n        \"line_2\": \"Suite 5\",\n\
           \        \"zip\": \"50667\",\n        \"city\": \"Cologne\",\n        \"\
           country\": \"DE\"\n      },\n      \"tax_registration_number\": \"DE987654321\"\
-          \n    },\n    \"accounting_customer_party\": {\n      \"name\": \"Example\
-          \ Buyer GmbH\",\n      \"address\": {\n        \"line_1\": \"Berliner Str.\
-          \ 123\",\n        \"line_2\": \"2nd Floor\",\n        \"zip\": \"10115\"\
-          ,\n        \"city\": \"Berlin\",\n        \"country\": \"DE\"\n      },\n\
-          \      \"tax_registration_number\": \"DE123456789\"\n    },\n    \"payment_means\"\
-          : [\n      {\n        \"code\": \"CREDIT_TRANSFER\",\n        \"account\"\
-          : \"DE89370400440532013000\",\n        \"branch_code\": \"COBADEFFXXX\"\
-          ,\n        \"payment_id\": \"PAY-2024-00987\",\n        \"holder\": \"Example\
-          \ Seller GmbH\"\n      }\n    ],\n    \"lines\": [\n      {\n        \"\
-          id\": \"1\",\n        \"description\": \"Consulting Services - April\",\n\
-          \        \"quantity\": 1,\n        \"unit_price\": 100.0,\n        \"amount\"\
-          : 100.0,\n        \"item_code\": \"CONS-APRIL\",\n        \"classified_tax_category\"\
+          \n    },\n    \"accounting_customer_party\": {\n      \"id\": \"cust_AzqMDVUe\"\
+          ,\n      \"name\": \"Example Buyer GmbH\",\n      \"address\": {\n     \
+          \   \"line_1\": \"Berliner Str. 123\",\n        \"line_2\": \"2nd Floor\"\
+          ,\n        \"zip\": \"10115\",\n        \"city\": \"Berlin\",\n        \"\
+          country\": \"DE\"\n      },\n      \"tax_registration_number\": \"DE123456789\"\
+          \n    },\n    \"payment_means\": [\n      {\n        \"code\": \"CREDIT_TRANSFER\"\
+          ,\n        \"account\": \"DE89370400440532013000\",\n        \"branch_code\"\
+          : \"COBADEFFXXX\",\n        \"payment_id\": \"PAY-2024-00987\",\n      \
+          \  \"holder\": \"Example Seller GmbH\"\n      }\n    ],\n    \"lines\":\
+          \ [\n      {\n        \"id\": \"1\",\n        \"description\": \"Consulting\
+          \ Services - April\",\n        \"quantity\": 1,\n        \"unit_price\"\
+          : 100.0,\n        \"amount\": 100.0,\n        \"item_code\": \"CONS-APRIL\"\
+          ,\n        \"subscription_id\": \"sub_AzqMDVUe\",\n        \"classified_tax_category\"\
           : [\n          {\n            \"percentage\": 14,\n            \"category\"\
           : \"VAT\",\n            \"country\": \"DE\"\n          }\n        ]\n  \
-          \    }\n    ],\n    \"tax_total\": {\n      \"tax_amount\": 14.0,\n    \
-          \  \"tax_sub_totals\": [\n        {\n          \"taxable_amount\": 100.0,\n\
-          \          \"tax_amount\": 14.0,\n          \"percentage\": 14,\n      \
+          \    },\n      {\n        \"id\": \"2\",\n        \"description\": \"Support\
+          \ Services - April\",\n        \"quantity\": 1,\n        \"unit_price\"\
+          : 100.0,\n        \"amount\": 100.0,\n        \"item_code\": \"SUPPORT-APRIL\"\
+          ,\n        \"subscription_id\": \"sub_Bt7nQpLx\",\n        \"classified_tax_category\"\
+          : [\n          {\n            \"percentage\": 14,\n            \"category\"\
+          : \"VAT\",\n            \"country\": \"DE\"\n          }\n        ]\n  \
+          \    }\n    ],\n    \"tax_total\": {\n      \"tax_amount\": 28.0,\n    \
+          \  \"tax_sub_totals\": [\n        {\n          \"taxable_amount\": 200.0,\n\
+          \          \"tax_amount\": 28.0,\n          \"percentage\": 14,\n      \
           \    \"country\": \"DE\",\n          \"category\": \"VAT\"\n        }\n\
           \      ]\n    },\n    \"overrides\": {\n      \"country\": \"DE\", \n  \
           \    \"transaction_type\": \"B2B\",\n      \"model\": \"PEPPOL\",\n    \
@@ -666,23 +778,25 @@ paths:
           invoice.id\": \"INV-10001\",\n        \"invoice.issue_date\": \"2025-04-02\"\
           ,\n        \"invoice.tax_date\": \"2025-04-02\",\n        \"invoice.currency_code\"\
           : \"EUR\",\n        \"invoice.due_date\": \"2025-04-30\",\n        \"invoice.amount\"\
-          : 114.0,\n        \"invoice.note\": \"Payment due in 28 days.\",\n     \
+          : 228.0,\n        \"invoice.note\": \"Payment due in 28 days.\",\n     \
           \   \"business.address.country\": \"DE\",\n        \"customer.billing_address.country\"\
           : \"DE\",\n        \"custom_fields[cf_einvoice_scheme_id]\": \"9930\",\n\
-          \        \"invoice.tax_total\": 14.0,\n        \"line_items\": [\n     \
+          \        \"invoice.tax_total\": 28.0,\n        \"line_items\": [\n     \
           \     {\n            \"id\": \"1\",\n            \"description\": \"Consulting\
           \ Services - April\",\n            \"quantity\": 1,\n            \"unit_price\"\
           : 100.0,\n            \"amount\": 100.0,\n            \"item_code\": \"\
-          CONS-APRIL\",\n            \"tax_rate\" : \"14\",\n            \"classified_tax_category\"\
+          CONS-APRIL\",\n            \"subscription_id\": \"sub_AzqMDVUe\",\n    \
+          \        \"tax_rate\" : \"14\",\n            \"classified_tax_category\"\
           : {\n              \"percentage\": 14,\n              \"category\": \"VAT\"\
           ,\n              \"country\": \"DE\"\n            }\n          },\n    \
-          \      {\n            \"id\": \"2\",\n            \"description\": \"TEST\
-          \ Consulting Services - April\",\n            \"quantity\": 130,\n     \
-          \       \"unit_price\": 1000.0,\n            \"amount\": 1005.0,\n     \
-          \       \"item_code\": \"CONS-APRIL\",\n            \"tax_rate\" : \"30\"\
-          ,\n            \"classified_tax_category\": {\n              \"percentage\"\
-          : 30,\n              \"category\": \"EU VAT\",\n              \"country\"\
-          : \"DE\"\n            }\n          }\n        ]\n      }\n    }\n  }'\n"
+          \      {\n            \"id\": \"2\",\n            \"description\": \"Support\
+          \ Services - April\",\n            \"quantity\": 1,\n            \"unit_price\"\
+          : 100.0,\n            \"amount\": 100.0,\n            \"item_code\": \"\
+          SUPPORT-APRIL\",\n            \"subscription_id\": \"sub_Bt7nQpLx\",\n \
+          \           \"tax_rate\" : \"14\",\n            \"classified_tax_category\"\
+          : {\n              \"percentage\": 14,\n              \"category\": \"VAT\"\
+          ,\n              \"country\": \"DE\"\n            }\n          }\n     \
+          \   ]\n      }\n    }\n  }'\n"
       - lang: cURL
         label: Credit note document submission
         source: |
@@ -703,6 +817,7 @@ paths:
               "due_date": "2025-04-30",
               "amount": 50.0,
               "note": "Credit issued for April billing adjustment.",
+              "subscription_id": "sub_AzqMDVUe",
               "billing_reference": [
                 "INV-10001"
               ],
@@ -718,6 +833,7 @@ paths:
                 "tax_registration_number": "DE987654321"
               },
               "accounting_customer_party": {
+                "id": "cust_AzqMDVUe",
                 "name": "Example Buyer GmbH",
                 "address": {
                   "line_1": "Berliner Str. 123",
@@ -777,14 +893,15 @@ paths:
           ,\n    \"issue_date\": \"2025-04-10\",\n    \"tax_date\": \"2025-04-10\"\
           ,\n    \"currency_code\": \"EUR\",\n    \"due_date\": \"2025-04-30\",\n\
           \    \"amount\": 50.0,\n    \"note\": \"Credit issued for April billing\
-          \ adjustment.\",\n    \"billing_reference\": [\n      \"INV-10001\"\n  \
-          \  ],\n    \"accounting_supplier_party\": {\n      \"name\": \"Example Seller\
-          \ GmbH\",\n      \"address\": {\n        \"line_1\": \"Hauptstr. 456\",\n\
-          \        \"line_2\": \"Suite 5\",\n        \"zip\": \"50667\",\n       \
-          \ \"city\": \"Cologne\",\n        \"country\": \"DE\"\n      },\n      \"\
-          tax_registration_number\": \"DE987654321\"\n    },\n    \"accounting_customer_party\"\
-          : {\n      \"name\": \"Example Buyer GmbH\",\n      \"address\": {\n   \
-          \     \"line_1\": \"Berliner Str. 123\",\n        \"line_2\": \"2nd Floor\"\
+          \ adjustment.\",\n    \"subscription_id\": \"sub_AzqMDVUe\",\n    \"billing_reference\"\
+          : [\n      \"INV-10001\"\n    ],\n    \"accounting_supplier_party\": {\n\
+          \      \"name\": \"Example Seller GmbH\",\n      \"address\": {\n      \
+          \  \"line_1\": \"Hauptstr. 456\",\n        \"line_2\": \"Suite 5\",\n  \
+          \      \"zip\": \"50667\",\n        \"city\": \"Cologne\",\n        \"country\"\
+          : \"DE\"\n      },\n      \"tax_registration_number\": \"DE987654321\"\n\
+          \    },\n    \"accounting_customer_party\": {\n      \"id\": \"cust_AzqMDVUe\"\
+          ,\n      \"name\": \"Example Buyer GmbH\",\n      \"address\": {\n     \
+          \   \"line_1\": \"Berliner Str. 123\",\n        \"line_2\": \"2nd Floor\"\
           ,\n        \"zip\": \"10115\",\n        \"city\": \"Berlin\",\n        \"\
           country\": \"DE\"\n      },\n      \"tax_registration_number\": \"DE123456789\"\
           \n    },\n    \"payment_means\": [\n      {\n        \"code\": \"CREDIT_TRANSFER\"\
@@ -1897,6 +2014,7 @@ components:
           enum:
           - INVOICE
           - CREDIT_NOTE
+          - APPLICATION_RESPONSE
           type: string
         country:
           description: The ISO country code for the scenario.
@@ -1952,10 +2070,11 @@ components:
             or assignment note in case the document has been factored.
           type: string
         buyer_reference:
-          description: "Reference assigned by the buyer, taken from the PO number\
-            \ of the invoice (for a credit note, the PO number of the referenced invoice),\
-            \ when available. For example, the Leitweg-ID required for German public-sector\
-            \ (XRechnung) invoices."
+          description: "Reference assigned by the buyer, when available. For example,\
+            \ the Leitweg-ID required for German public-sector (XRechnung) invoices,\
+            \ or the buyer's purchase order number. Chargebee currently populates\
+            \ this from the invoice's PO number (for a credit note, the PO number\
+            \ of the referenced invoice)."
           type: string
         custom_fields:
           allOf:
@@ -1968,6 +2087,11 @@ components:
           description: |
             Subscription custom fields for single-subscription documents (set once at document level).
             For consolidated / multi-subscription documents, use `lines[].subscription_custom_fields` instead.
+        subscription_id:
+          description: |
+            Public Chargebee subscription ID for single-subscription documents (set once at document level).
+            For consolidated / multi-subscription documents, use `lines[].subscription_id` instead.
+          type: string
         billing_reference:
           description: A group of business terms providing information on one or more
             preceding invoices. This enhances traceability in workflows where a document
@@ -2868,6 +2992,9 @@ components:
     main_document_accounting_customer_party:
       description: "Party responsible for receiving the invoice (i.e., the customer)."
       properties:
+        id:
+          description: Public Chargebee customer ID.
+          type: string
         name:
           description: Name of the customer party.
           type: string
@@ -2924,6 +3051,12 @@ components:
         item_code:
           description: The unique identifier (in Chargebee) of the product corresponding
             to the line.
+          type: string
+        subscription_id:
+          description: |
+            Public Chargebee subscription ID for this line's subscription.
+            Set on consolidated / multi-subscription documents.
+            For single-subscription documents, see `main_document.subscription_id`.
           type: string
         subscription_custom_fields:
           allOf:
@@ -3160,7 +3293,9 @@ components:
       name: X-CB-Authorization
       type: apiKey
     ChargebeeApiKey:
-      description: "The merchant's Chargebee API key, sent with HTTP Basic authentication: the API key is the username and the password is empty. The adapter uses it to call Chargebee's e-invoicing status callbacks."
+      description: "The merchant's Chargebee API key, sent with HTTP Basic authentication:\
+        \ the API key is the username and the password is empty. The adapter uses\
+        \ it to call Chargebee's e-invoicing status callbacks."
       scheme: basic
       type: http
 
