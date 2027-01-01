@@ -20,7 +20,7 @@ calls to partner adapter endpoints. This approach enables **secure, consistent, 
 - Each object includes the following attributes:
     - **`id`**: A unique identifier for the credential. For example, `authorization_key` or `client_secret`.
     - **`name`**: A descriptive label of the credential.
-    - **`type`**:The credential type. For example, `text`.
+    - **`type`**: The credential type. For example, `text`.
     - **`is_sensitive`**: Indicates whether the credential is sensitive.
     - **`multi_entity_support`**: (optional): Indicates whether the credential should be configured separately for each business entity in a multi-entity setup. When set to true, Chargebee will prompt the merchant to provide different values for this credential for each entity. Defaults to false if not specified.
 
@@ -52,7 +52,7 @@ calls to partner adapter endpoints. This approach enables **secure, consistent, 
 ### Authorization Header
 
 When the Chargebee app initiates a request to the Service Adapter, it includes the authentication credentials within the Authorization header as a JSON string. Additionally, 
-Chargebee injects below headers. like `merchant_id` and `trace_id` by default for tracking and tenant identification purposes.
+Chargebee injects headers like `merchant_id` and `trace_id` by default for tracking and tenant identification purposes.
 - `merchant_id` -  This is the domain name of merchant chargebee site.
 - `trace_id` - This id is sent by Chargebee by default. It can be used for tracing logs.
 
